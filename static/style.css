@@ -1,0 +1,8 @@
+body { background: #f5f7fb; color: #1f2937; font-family: Inter, system-ui, Arial, sans-serif; }
+.navbar { background: #ffffff; }
+.card { border-radius: 10px; }
+.table-light thead { background: #ffffff; }
+.btn-primary { background: linear-gradient(90deg,#ff7a00,#ffb347); border: none; color: white; }
+.btn-outline-primary { border-color:#ff7a00; color:#ff7a00; }
+.alert { border-radius: 8px; }
+small.text-muted { color:#6b7280; }

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h4 class="mb-0">Estoque — Mercado do Davi</h4>
+    <small class="text-muted">Usuário: {{ session.get('user_name') }} ({{ session.get('cargo') }})</small>
+  </div>
+  <div>
+    <a class="btn btn-outline-primary" href="{{ url_for('add') }}">+ Adicionar</a>
+  </div>
+</div>
+
+<form class="row g-2 mb-3" method="GET">
+  <div class="col-md-5"><input name="q" value="{{ q }}" class="form-control" placeholder="Pesquisar por nome, índice ou localização"></div>
+  <div class="col-md-3"><input name="categoria" value="{{ categoria }}" class="form-control" placeholder="Categoria (ex: Laticínios)"></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Pesquisar</button></div>
+  <div class="col-md-2"><a href="{{ url_for('estoque') }}" class="btn btn-secondary w-100">Limpar</a></div>
+</form>
+
+<table class="table table-hover align-middle">
+  <thead class="table-light">
+    <tr><th>ID</th><th>Nome</th><th>Categoria</th><th>Índice</th><th>Qtd</th><th>Validade</th><th>Local</th><th>Ações</th></tr>
+  </thead>
+  <tbody>
+    {% for p in produtos %}
+      <tr class="{% if p.validade and (p.validade < hoje) %}table-danger{% elif p.validade and (p.validade <= proximidade) %}table-warning{% endif %}">
+        <td>{{ p.id }}</td>
+        <td>{{ p.nome }}</td>
+        <td>{{ p.categoria or '-' }}</td>
+        <td>{{ p.codigo_indice or '-' }}</td>
+        <td>{{ p.quantidade }}</td>
+        <td>{{ p.validade or '-' }}</td>
+        <td>{{ p.localizacao or '-' }}</td>
+        <td>
+          {% if session.get('cargo') in ['Gerente','Administrador'] %}
+            <form method="POST" action="{{ url_for('delete', id=p.id) }}" style="display:inline">
+              <button class="btn btn-sm btn-danger" onclick="return confirm('Excluir produto?')">Excluir</button>
+            </form>
+          {% else %}
+            <span class="text-muted small">Sem permissão</span>
+          {% endif %}
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="8" class="text-center">Nenhum produto encontrado</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

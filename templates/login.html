@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card p-4 shadow-sm">
+      <h3 class="mb-3 text-center">Entrar - Mercado do Davi</h3>
+      <form method="POST" novalidate>
+        <div class="mb-2"><input class="form-control" type="email" name="email" placeholder="Email" required></div>
+        <div class="mb-3"><input class="form-control" type="password" name="senha" placeholder="Senha" required></div>
+        <button class="btn btn-primary w-100">Entrar</button>
+      </form>
+      <hr>
+      <p class="text-center mb-0">Não tem conta? <a href="{{ url_for('register') }}">Cadastre-se</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

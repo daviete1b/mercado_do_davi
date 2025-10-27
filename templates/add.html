@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card p-4 shadow-sm">
+      <h4>Adicionar Produto</h4>
+      <form method="POST" novalidate>
+        <div class="mb-2"><input class="form-control" name="nome" placeholder="Nome" required></div>
+        <div class="mb-2"><input class="form-control" name="categoria" placeholder="Categoria"></div>
+        <div class="mb-2"><input class="form-control" name="codigo_indice" placeholder="Índice (Ex: Danone)"></div>
+        <div class="mb-2"><input class="form-control" name="quantidade" type="number" min="0" value="0"></div>
+        <div class="mb-2"><input class="form-control" name="validade" type="date"></div>
+        <div class="mb-3"><input class="form-control" name="localizacao" placeholder="Localização"></div>
+        <button class="btn btn-primary">Salvar</button>
+        <a class="btn btn-secondary" href="{{ url_for('estoque') }}">Voltar</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
