@@ -1,10 +1,15 @@
-import mysql.connector
+import os
+import psycopg2
+from dotenv import load_dotenv
+
+# Carrega as variáveis do ambiente (.env ou Render)
+load_dotenv()
 
 def get_connection():
-    return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="",      # coloque a sua senha do MySQL se tiver
-        database="mercado_davi",
-        auth_plugin='mysql_native_password'
+    return psycopg2.connect(
+        host=os.getenv("DB_HOST"),
+        port=os.getenv("DB_PORT"),
+        database=os.getenv("DB_NAME"),
+        user=os.getenv("DB_USER"),
+        password=os.getenv("DB_PASSWORD")
     )
